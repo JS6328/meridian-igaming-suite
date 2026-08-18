@@ -1,0 +1,14 @@
+export type Currency = 'ZAR';
+export type MinorUnit = number & {readonly __brand:'MinorUnit'};
+export type Role = 'PLAYER'|'SUPPORT'|'CRM'|'RISK'|'KYC'|'FINANCE'|'MARKETING'|'CONTENT_MANAGER'|'OPERATOR_ADMIN'|'SUPER_ADMIN';
+export type KycStatus = 'NOT_STARTED'|'PENDING'|'IN_REVIEW'|'VERIFIED'|'REJECTED'|'EXPIRED';
+export type LedgerDirection = 'CREDIT'|'DEBIT';
+export type TransactionStatus = 'PENDING'|'COMPLETED'|'FAILED'|'CANCELLED'|'REJECTED';
+export type WebhookStatus = 'RECEIVED'|'VERIFIED'|'PERSISTED'|'PROCESSING'|'COMPLETED'|'FAILED'|'RETRY_SCHEDULED';
+export type Wallet = {userId:string; operatorId:string; currency:Currency; available:MinorUnit; bonus:MinorUnit; locked:MinorUnit; updatedAt:string};
+export type LedgerEntry = {id:string; userId:string; operatorId:string; currency:Currency; amount:MinorUnit; direction:LedgerDirection; type:string; status:TransactionStatus; internalReference:string; providerReference?:string; idempotencyKey:string; createdAt:string};
+export type Game = {id:string; name:string; provider:string; category:string; live:boolean; rtp?:string; volatility?:'Low'|'Medium'|'High'};
+export type SportEvent = {id:string; sport:string; competition:string; name:string; startsAt:string; live:boolean; markets:{id:string; name:string; selections:{id:string; name:string; odds:string; suspended:boolean}[]}[]};
+export type Promotion = {id:string; title:string; summary:string; state:'DRAFT'|'PUBLISHED'|'SCHEDULED'|'UNPUBLISHED'; type:'WELCOME'|'DEPOSIT'|'FREE_SPINS'|'CASHBACK'|'SPORTS'|'VIP'};
+export type OperatorConfig = {id:string; brandName:string; supportedCurrencies:Currency[]; maintenance:{enabled:boolean; casino:boolean; sports:boolean; payments:boolean; message:string}; theme:'light'|'dark'};
+export type ApiError = {code:string; message:string; requestId:string};
