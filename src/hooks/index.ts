@@ -1,0 +1,2 @@
+import { useQuery } from '@tanstack/react-query';import { getGames, getPromotions, getSports, getTransactions, getWallet } from '../api';
+export const useWallet=()=>useQuery({queryKey:['wallet'],queryFn:getWallet});export const useTransactions=()=>useQuery({queryKey:['transactions'],queryFn:getTransactions});export const useGames=()=>useQuery({queryKey:['games'],queryFn:getGames});export const useSports=()=>useQuery({queryKey:['sports'],queryFn:getSports});export const usePromotions=()=>useQuery({queryKey:['promotions'],queryFn:getPromotions});
